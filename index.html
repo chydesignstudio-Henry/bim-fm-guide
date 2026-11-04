@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建研所 BIM 維護管理指引（草案）重大議題解讀｜Henry Chang</title>
+<meta name="description" content="《BIM技術輔助社會住宅維護管理指引（草案）》11 項重大議題與 10 則公開意見建議，附條文節次與 PDF 頁碼。11/18 公開意見截止。">
+<meta name="author" content="Henry Chang">
+<meta property="og:type" content="article">
+<meta property="og:title" content="建研所 BIM 維護管理指引（草案）重大議題解讀">
+<meta property="og:description" content="11 項重大議題＋10 則公開意見建議，附條文與頁碼。11/18 截止。Henry Chang／使用 Grok AI bot 分析">
+<meta property="og:url" content="https://chydesignstudio-henry.github.io/bim-fm-guide/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#fafafa}
+.ndc{background:#fafafa;color:#111;font-family:"Noto Sans TC","Inter","PingFang TC","Microsoft JhengHei",sans-serif;padding:72px 48px 48px;max-width:1200px;margin:0 auto}
+.ndc a{color:#111;text-decoration:none;border-bottom:1px solid #bbb}
+.ndc a:hover{border-color:#111}
+.ndc .lbl{font-size:12px;letter-spacing:.12em;color:#666;text-transform:uppercase;margin:0 0 14px}
+.ndc h1{font-size:clamp(30px,5vw,56px);line-height:1.25;font-weight:700;margin:0 0 28px;letter-spacing:.01em}
+.ndc .meta{font-size:13px;color:#555;line-height:1.9}
+.ndc .hero{padding-bottom:120px}
+.ndc .grid{display:grid;grid-template-columns:40% 55%;column-gap:5%;padding:96px 0;border-top:1px solid #ddd}
+.ndc h2{font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.4;margin:0}
+.ndc .body{font-family:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;font-size:16px;line-height:2}
+.ndc .tabs{display:flex;gap:24px;margin:0 0 24px;font-size:14px}
+.ndc .tab{background:none;border:0;padding:0 0 4px;font:inherit;color:#888;cursor:pointer;border-bottom:1px solid transparent}
+.ndc .tab.on{color:#111;border-bottom-color:#111}
+.ndc .list{border-top:1px solid #ddd}
+.ndc .item{border-bottom:1px solid #ddd}
+.ndc .head{display:flex;align-items:baseline;gap:16px;width:100%;background:none;border:0;padding:22px 0;font:inherit;color:#111;text-align:left;cursor:pointer}
+.ndc .head .t{flex:1;font-size:17px;font-weight:600;line-height:1.6}
+.ndc .tag{font-size:12px;color:#555;border:1px solid #999;padding:0 6px;line-height:1.7}
+.ndc .num{font-size:12px;color:#888;min-width:22px}
+.ndc .arr{font-size:18px;transition:transform .2s}
+.ndc .open .arr{transform:rotate(90deg)}
+.ndc .det{padding:0 0 28px}
+.ndc .det dt{font-family:"Noto Sans TC",sans-serif;font-size:12px;letter-spacing:.08em;color:#777;margin-top:14px}
+.ndc .det dd{margin:2px 0 0}
+.ndc .op{border-left:2px solid #111;padding-left:12px}
+.ndc footer{border-top:1px solid #111;padding:56px 0 0;display:grid;grid-template-columns:40% 55%;column-gap:5%;font-size:13px;line-height:2}
+.ndc .share{display:flex;flex-wrap:wrap;gap:6px 22px}
+.ndc .lnk{background:none;border:0;padding:0;font:inherit;color:#111;cursor:pointer;border-bottom:1px solid #bbb}
+.ndc .copy{color:#888;font-size:12px;margin-top:48px}
+@media (max-width:760px){.ndc{padding:40px 20px}.ndc .grid,.ndc footer{grid-template-columns:1fr;row-gap:28px;padding:64px 0}.ndc .hero{padding-bottom:64px}}
+</style></head><body><div class="ndc" id="app"></div>
+<script>
+const PUBLIC_URL = "https://chydesignstudio-henry.github.io/bim-fm-guide/"; // 上線後改成正式網址
+const SHARE_URL = PUBLIC_URL.startsWith("http") ? PUBLIC_URL : location.href;
+const PDF = "https://yo-1.ct.ntust.edu.tw/BIMGuide2026/2026.pdf";
+const SITE = "https://yo-1.ct.ntust.edu.tw/BIMGuide2026/";
+const BYLINE = "Henry Chang／使用 Grok AI bot 分析";
+const SHARE_TEXT = "建研所 BIM 維護管理指引草案重點解讀：11 項重大議題＋10 則公開意見建議（11/18 截止）";
+const issues = [
+  { id: "i1", title: "原生檔＋IFC＋COBie 三軌交付", sev: "高",
+    summary: "交付原生檔（如 .rvt／.pln），且要保留完整參數與族群定義；IFC 優先用 IFC4 Reference View，經 PCM 同意可降為 IFC 2x3 TC1／CV2.0；COBie 至少要完整填 Type 與 Component，Component 要同時有 GUID 和 Asset ID。",
+    impact: "交付物從「模型檔」擴大為三套成果，再加上 CDE 文件路徑和 GUID↔Asset ID 對應清冊。",
+    ref: "§4.2.1、§4.2.2：PDF 第 78 頁（頁碼 66）；§4.3.1：PDF 第 81 頁（頁碼 69）" },
+  { id: "i2", title: "減法／加法工程與坐標具結", sev: "中",
+    summary: "刪除臨時設施與細部構件，保留維護介面；清除施工屬性，加入分類碼、空間碼與 Asset ID。坐標採 TWD97，並鎖定 Project Base Point 與 Survey Point，BEP 中要提出坐標設定報告並具結。",
+    impact: "通常要另存一份 FM 專用模型。坐標「具結」屬於契約責任，不只是技術設定。",
+    ref: "§4.1.1：PDF 第 74 頁（頁碼 62）；§4.1.3：PDF 第 76 頁（頁碼 64）；§5.1.3：PDF 第 87 頁（頁碼 75）" },
+  { id: "i3", title: "Link ID：GUID 還是 Asset ID", sev: "中",
+    summary: "Link ID 可以是 GUID、Asset ID 或其他屬性。不論選哪一個，都要提交 GUID↔Asset ID 對應清冊；草案也承認設備重建後 GUID 會改變。",
+    impact: "選錯 Link ID，日後更新時可能讓設備維修履歷斷掉。",
+    opinion: "IFC GlobalId 會因軟體和匯出設定不同而變動。建議草案預設 Asset ID 作為 Link ID。",
+    ref: "§4.1.4：PDF 第 76 頁（頁碼 64）；§2.8：PDF 第 62 頁（頁碼 50）" },
+  { id: "i4", title: "計價 30/30/20/20 與多項 100% 門檻", sev: "高",
+    summary: "BIM 服務費分四期付款：幾何確認、AIR 植入、系統整合與現場移交、培訓合格；各期比例僅供參考。請款前要先提交「100% 欄位合規性報告」，現場另有掃碼抽檢（§5.2.3 舉例 95% 掃碼成功率）。",
+    impact: "一個欄位不合格就可能卡住整期款項。最後 20% 還要等竣工後 3–6 個月的軟著陸期結束。",
+    opinion: "建議分級：關鍵安全資產維持 100%，一般資產允許限期補正。",
+    ref: "§5.4.1：PDF 第 93 頁（頁碼 81）；§5.4.2：PDF 第 95 頁（頁碼 83）；§5.2.3：PDF 第 90 頁（頁碼 78）" },
+  { id: "i5", title: "保固期資料更新與保固金", sev: "高",
+    summary: "保固期內（如竣工後 1–3 年）若因瑕疵更換設備，要同步更新模型與屬性，責任以原承攬範圍為限。資料不符又未限期改善時，機關得動用保固金委外更新。",
+    impact: "竣工後仍要留 BIM 人力，保固金退還也會連動資料品質。",
+    ref: "§5.1.4：PDF 第 88 頁（頁碼 76）；§5.4.5：PDF 第 96 頁（頁碼 84）" },
+  { id: "i6", title: "營運期 48 小時／14 日更新時效", sev: "中",
+    summary: "平台數據（工單、零件、保固）要在 48 小時內更新；A 類核心資產（消防泵浦、電梯、發電機）的模型修正要在 14 日內完成，B 類可半年或年度批次更新。",
+    impact: "主要由物管團隊與內部稽核人員執行。事務所若承接營運期顧問，要看清楚這項時效。",
+    opinion: "目前多數社宅物管標案沒有對應的條款和預算，這是落地最可能卡住的地方。",
+    ref: "§7.4.2：PDF 第 119 頁（頁碼 107）；§7.4.3：PDF 第 120 頁（頁碼 108）" },
+  { id: "i7", title: "沒有建築師／設計單位角色", sev: "高",
+    summary: "草案全文檢索「建築師」0 次、「統包」38 次。草案的角色分為主辦機關、物管、BIM-FM 團隊（統包商／系統商）、第一線人員與租戶，沒有設計單位。",
+    impact: "設計模型該預留哪些欄位、哪些資料不歸設計端負責，草案都沒有界定。",
+    opinion: "應在 RACI 中加入設計單位，並寫清楚品牌、序號、保固等資料不屬設計責任。",
+    ref: "§3.1：PDF 第 65 頁（頁碼 53）；§3.2／表 3-1：PDF 第 67 頁（頁碼 55）" },
+  { id: "i8", title: "沒有 LOD／LOI／LOIN 等級", sev: "中",
+    summary: "草案不使用 LOD 或 LOIN，改用「滿足空間定位、辨識維護介面」，搭配 AIR 五大維度來定義需求。",
+    impact: "做到什麼程度算完成，會落在每個案子的 AIR 附件和 BEP，案與案之間可能差很多。",
+    opinion: "建議參考 ISO 7817-1（LOIN），或至少附上幾何精細度對照表。",
+    ref: "§2.7.1：PDF 第 57 頁（頁碼 45）；§4.1.1：PDF 第 74 頁（頁碼 62）" },
+  { id: "i9", title: "條文偏向 Revit", sev: "中",
+    summary: "§1.3 與 §4.2.1 有列 ArchiCAD（.pln），但後續寫的是「族群（Families）」「Revit 的哪一個共享參數欄位」「如 Revit2024」「新版原生模型（.rvt）」，Model Checker 也舉 Autodesk 為例。",
+    impact: "使用 ArchiCAD 的事務所沒有可對照的條文，COBie 產出路徑也沒有寫。",
+    opinion: "應改成軟體中立用語，並在附錄 D 補上 ArchiCAD Property／Classification／IFC Translator 的對應方式。",
+    ref: "§4.2.1：PDF 第 78 頁；§5.1.3：PDF 第 87 頁；§5.4.3：PDF 第 95 頁；§6.3.1：PDF 第 104 頁；§7.4.3：PDF 第 120 頁" },
+  { id: "i10", title: "原生檔權利歸屬", sev: "中",
+    summary: "契約應讓機關取得原生檔的使用權、修改權與衍生權。",
+    impact: "這可能涵蓋事務所自建的族群、GDL 物件庫等既有工具。",
+    opinion: "應區分「專案成果」與「廠商既有工具庫」。",
+    ref: "§5.1.2：PDF 第 86 頁（頁碼 74）" },
+  { id: "i11", title: "業主端 FM 平台準備度", sev: "高",
+    summary: "草案分成路徑 A（接既有系統）和路徑 B（隨案建置）兩種驗收方式，並承認機關可能還不支援 IFC4，且公務體系缺少專責 BIM 人員。",
+    impact: "如果兩條路徑都沒有編預算，第三期「系統掛載」就沒有驗收對象，付款可能卡住。",
+    opinion: "應把路徑選擇和預算列為發包前提，並提供替代驗收基準。",
+    ref: "§5.1.1、§5.4.4、§5.3.1：PDF 第 85–96 頁；§3.2.1：PDF 第 67–69 頁" },
+];
+
+const comments = [
+  { cat: "角色與契約", text: "在 RACI 中加入「設計單位／建築師」，並規定設計模型應預留哪些 AIR 欄位，以及哪些欄位不屬設計責任。", ref: "§3.1、表 3-1" },
+  { cat: "技術與軟體", text: "把「族群（Families）」「共享參數」「.rvt」改為中性用語，並在附錄 D 補上 ArchiCAD 的對應方式。", ref: "§4.2.1、§5.1.3、§5.4.3、§7.4.3" },
+  { cat: "技術與軟體", text: "允許用 IFC→COBie 轉換產出 COBie，驗收時以附錄 B 欄位為準，不指定工具。", ref: "§4.2.2" },
+  { cat: "技術與軟體", text: "預設以 Asset ID 作為 Link ID，GUID 只作輔助對照。", ref: "§4.1.4、§5.3.2" },
+  { cat: "技術與軟體", text: "導入 LOIN（ISO 7817-1）概念，或提供幾何精細度對照表。", ref: "§2.7、§4.1.1" },
+  { cat: "驗收與預算", text: "100% 門檻改為分級：關鍵安全資產維持 100%，一般資產允許限期補正。", ref: "§4.3.2、§5.4.2" },
+  { cat: "角色與契約", text: "原生檔權利區分「專案成果」與「廠商既有工具庫」。", ref: "§5.1.2" },
+  { cat: "驗收與預算", text: "發包前先確定路徑 A 或 B 和預算；如果都沒有，提供替代驗收基準，例如開源 IFC 檢視器加 COBie 匯入測試。", ref: "§5.1.1、§5.2.2" },
+  { cat: "驗收與預算", text: "在附錄 E 補上物管標案的「AIR 維護」參考條文與經費，讓 48 小時／14 日時效有執行主體。", ref: "§5.1.4、§7.4.2" },
+  { cat: "技術與軟體", text: "表 2-2、2-3、3-1、5-1 另外提供 .xlsx 版本，方便作為 AIR 附件與 Model Checker 規則來源。", ref: "§2.7、§2.8、§3.2、§5.4.2" },
+];
+
+
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let sev="全部",cat="全部",open="";
+const e=encodeURIComponent;
+function share(){return `<div class="share">
+<a href="https://www.facebook.com/sharer/sharer.php?u=${e(SHARE_URL)}" target="_blank" rel="noopener">Facebook ↗</a>
+<a href="https://twitter.com/intent/tweet?text=${e(SHARE_TEXT)}&url=${e(SHARE_URL)}" target="_blank" rel="noopener">X ↗</a>
+<a href="https://social-plugins.line.me/lineit/share?url=${e(SHARE_URL)}" target="_blank" rel="noopener">LINE ↗</a>
+<a href="https://www.threads.net/intent/post?text=${e(SHARE_TEXT+" "+SHARE_URL)}" target="_blank" rel="noopener">Threads ↗</a>
+<button class="lnk" data-act="copy">複製連結</button><button class="lnk" data-act="share">分享…</button></div>
+<div class="msg" style="color:#888;font-size:12px">Instagram 沒有網頁分享網址；手機上請用「分享…」選 IG。</div>`}
+const pad=n=>String(n).padStart(2,"0");
+function render(){
+const sh=issues.filter(i=>sev==="全部"||i.sev===sev), cs=comments.filter(c=>cat==="全部"||c.cat===cat);
+document.getElementById("app").innerHTML=`
+<div class="hero"><p class="lbl">BIM-FM Guideline Draft Review</p>
+<h1>建研所 BIM 維護管理指引（草案）<br>重大議題解讀</h1>
+<div class="meta"><div>${BYLINE}</div><div>2026.11.18（115/11/18）公開意見截止 — <a href="${SITE}" target="_blank" rel="noopener">線上瀏覽與反饋網站 ↗</a></div></div>
+<div style="margin-top:28px">${share()}</div></div>
+<section class="grid"><div><p class="lbl">01 Summary</p><h2>一句話重點</h2></div><div class="body">
+<p style="margin-top:0">草案要求社宅竣工後交出的 BIM 能直接接上物管系統，並把交付、驗收、計價、保固金和營運期更新都寫進契約。草案以統包案為前提，沒有設計單位的角色，條文也偏向 Revit。</p>
+<p>本文把《BIM技術輔助社會住宅維護管理指引（草案）》148 頁內容整理成 11 項重大議題與 10 則可提交的公開意見，每項都附上條文節次與 PDF 頁碼。頁碼以 PDF 頁數為準，括號內是草案頁面印的頁碼（PDF 頁數減 12）。</p></div></section>
+<section class="grid"><div><p class="lbl">02 Issues</p><h2>重大議題</h2></div><div>
+<div class="tabs">${["全部","高","中"].map(s=>`<button class="tab${sev===s?" on":""}" data-sev="${s}">${s==="全部"?"全部":"嚴重度 "+s}（${s==="全部"?issues.length:issues.filter(i=>i.sev===s).length}）</button>`).join("")}</div>
+<div class="list">${sh.map((i,n)=>`<div class="item${open===i.id?" open":""}"><button class="head" data-open="${i.id}" aria-expanded="${open===i.id}"><span class="num">${pad(n+1)}</span><span class="t">${esc(i.title)}</span><span class="tag">${i.sev}</span><span class="arr">→</span></button>
+${open===i.id?`<dl class="det body"><dt>白話摘要</dt><dd>${esc(i.summary)}</dd><dt>事務所影響</dt><dd>${esc(i.impact)}</dd>${i.opinion?`<dt>筆者觀點</dt><dd class="op">${esc(i.opinion)}</dd>`:""}<dt>出處</dt><dd><a href="${PDF}" target="_blank" rel="noopener">${esc(i.ref)} ↗</a></dd></dl>`:""}</div>`).join("")}</div></div></section>
+<section class="grid"><div><p class="lbl">03 Comments</p><h2>建議提出的公開意見</h2><p class="meta">以下全為筆者觀點，請改寫後再到反饋網站提交。</p></div><div>
+<div class="tabs" style="flex-wrap:wrap">${["全部","角色與契約","技術與軟體","驗收與預算"].map(c=>`<button class="tab${cat===c?" on":""}" data-cat="${c}">${c}（${c==="全部"?comments.length:comments.filter(x=>x.cat===c).length}）</button>`).join("")}</div>
+<div class="list">${cs.map(c=>{const k="c"+comments.indexOf(c);return `<div class="item${open===k?" open":""}"><button class="head" data-open="${k}" aria-expanded="${open===k}"><span class="num">${pad(comments.indexOf(c)+1)}</span><span class="t" style="font-weight:400">${esc(c.text)}</span><span class="arr">→</span></button>${open===k?`<dl class="det body"><dt>類別</dt><dd>${c.cat}</dd><dt>對應條文</dt><dd>${esc(c.ref)}</dd></dl>`:""}</div>`}).join("")}</div></div></section>
+<section class="grid"><div><p class="lbl">04 Notes</p><h2>閱讀說明</h2></div><div class="body"><p style="margin-top:0">條文內容是用 pdftotext 從草案 PDF 擷取後逐條比對。表 2-2、2-3、3-1、5-1 在 PDF 中是圖片，無法擷取文字，所以沒有引用表內數值。標示「筆者觀點」的內容是 Henry Chang（BIM 顧問，台中）的個人解讀，不代表主辦單位立場。</p></div></section>
+<footer><div><p class="lbl">Sources</p><div><a href="${PDF}" target="_blank" rel="noopener">草案全文 PDF（148 頁） ↗</a></div><div><a href="${SITE}" target="_blank" rel="noopener">線上瀏覽與反饋網站 ↗</a></div><div><a href="https://www.tabc.org.tw/tw/modules/news/article.php?storyid=2887" target="_blank" rel="noopener">台灣建築中心公告 ↗</a></div></div>
+<div><p class="lbl">Share</p>${share()}<p class="copy">© 2026 ${BYLINE}</p></div></footer>`;}
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.dataset.sev){sev=b.dataset.sev;render();}else if(b.dataset.cat){cat=b.dataset.cat;render();}
+else if(b.dataset.open){open=open===b.dataset.open?"":b.dataset.open;render();}
+else if(b.dataset.act==="copy"){const m=b.parentNode.nextElementSibling;(navigator.clipboard?navigator.clipboard.writeText(SHARE_URL):Promise.reject()).then(()=>m.textContent="已複製連結",()=>m.textContent="請手動複製網址："+SHARE_URL);}
+else if(b.dataset.act==="share"){if(navigator.share)navigator.share({title:document.title,text:SHARE_TEXT,url:SHARE_URL}).catch(()=>{});else b.parentNode.nextElementSibling.textContent="此瀏覽器不支援系統分享，請用複製連結";}});
+render();
+</script></body></html>
