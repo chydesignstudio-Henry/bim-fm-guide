@@ -1,0 +1,31 @@
+{
+  "schema": "henry-portal/portal.v1",
+  "id": "bim-fm-guide",
+  "name": "BIM 維護管理指引解讀",
+  "summary": "建研所 BIM 維護管理指引（草案）重大議題解讀。",
+  "kind": "guide",
+  "identities": [
+    "designer",
+    "bim-dev"
+  ],
+  "stages": [
+    "handover",
+    "fm"
+  ],
+  "topics": [
+    "bim-tools"
+  ],
+  "open": {
+    "local": {
+      "type": "html",
+      "path": "index.html"
+    },
+    "web": null
+  },
+  "ai_index": null,
+  "status": "active",
+  "verified": "untested",
+  "updated": "2026-12-15",
+  "repo": "bim-fm-guide",
+  "notes": ""
+}
